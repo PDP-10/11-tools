@@ -1,0 +1,126 @@
+	title	MIXFE	- copies x16ser.dmp into dsk:fe.sys from sys:fe.sys
+	subttl	C. Barbe - CITI2 Paris - 29 June 1978
+;WAS UP TO 1-SEP-78 WITH RSX20F - 603 ---starta=212200*2
+STARTA=307200*2	;half PDP10 words;2-SEP-78 RSX20F V10 - KLINIK LIR
+opdef call[pushj p,]
+opdef return[popj p,]
+define mes(mes),<outstr[asciz\mes\]>
+define mesx(mes),<jrst[outstr[asciz\?
+? mes\]
+exit]>
+opdef save[push p,]
+opdef restore[pop p,]
+sall
+beg:	reset
+	move	<p==17>,[iowd assez,pile]
+	mes	<[MIXFE - Reads SYS:FE.SYS or MIXFE:FE.SYS and combines it
+          with DSK:X16SER.DMP at location >
+	move	[starta]
+	call	to
+	mes	< (half PDP10 words)
+         Writes DSK:FE.SYS to be copied into SYS: with NEWFE.EXE]
+>
+	move	['mixfe ']
+	devchr
+	jumpn	[open [exp 10,'mixfe ',ib]
+		  mesx <Can't OPEN MIXFE:>
+		 jrst	.+3]
+	open	[exp 10,'sys   ',ib]
+	 mesx	<Can't OPEN SYS:>
+	open	1,[exp 10,'dsk   ',<ob,,>]
+	mesx	<no dsk>
+	MOVSI	002200
+	HLLM	IB+1
+	HLLM	OB+1
+	open	2,[exp 10,'dsk   ',ib2]
+	mesx	<no dsk>
+	movsi	'fe '
+	movsi	1,'sys'
+	setzb	2,3
+	lookup
+	mesx	<NO SYS:FE.SYS>
+	hllzs	1
+	setzm	2
+	setzm	3
+	enter	1,0
+	mesx	<Cant enter DSK:FE.SYS>
+	move	['x16ser']
+	movsi	1,'dmp'
+	setzb	2,3
+	lookup	2,0
+	 mesx	<no DSK:X16SER.DMP>
+	inbuf	^d20
+	outbuf	1,^d20
+	inbuf	2,1
+	setzm	eof2
+	setom	adr#
+	call	g2	; x16ser.dmp first word of first block
+	LSH	-1		; BYTE TO WORD
+	PUSH	P,0
+	movei	1,177
+	call	g2
+	sojg	1,.-1	; ignore the following 127 words
+	POP	P,ADR#
+; now copy the beginning of FE.SYS
+	movei	1,starta
+	call	g
+	call	p1
+	sojg	1,.-2
+; now copy the new file, ignore as many half words from FE.SYS
+; up to the eof of FE.SYS
+	call	g
+	call	g2	; does not change AC0 if EOF on new file
+	call	p1	; write on DSK:FE.SYS
+	jrst	.-3
+g:	sosg	ib+2
+	jrst	[in
+		  jrst	.+1
+		 statz	1b22
+		 exit
+		 mesx	<input error on SYS:FE.SYS>
+		]
+	ildb	ib+1
+	popj	p,
+g2:	skipe	eof2
+	popj	p,
+	sosl	adr
+	popj	p,
+	sosg	ib2+2
+	jrst	[in	2,
+		  jrst	.+1
+		 statz	2,1b22
+		 JRST	[SETOM	EOF2#
+			 POPJ	P,]
+		 mesx	<input error on DSK:X16SER.DMP>
+		]
+	ildb	ib2+1
+	popj	p,
+p1:	sosg	ob+2
+	jrst	[out	1,
+		  jrst	.+1
+		 mesx	<Output error on DSK:FE.SYS>
+		]
+	idpb	Ob+1
+	popj	p,
+
+TO:	SAVE	1
+	SAVE	0
+	HRLOI	1,(POINT 3,(P))
+	CALL	TO1
+	RESTORE	0
+	RESTORE	1
+	RETURN
+TO1:	ILDB	1
+	TLNE	1,(77B5)
+	JUMPE	TO1
+TO2:	ADDI	"0"
+	OUTCHR
+	TLNN	1,(77B5)
+	RETURN
+	ILDB	1
+	JRST	TO2
+ib:	block	3
+ob:	block 3
+ib2:	block	3
+pile:	block	<assez==20>
+	end	beg

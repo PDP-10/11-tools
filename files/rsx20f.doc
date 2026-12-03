@@ -1,0 +1,88 @@
+RSX20F.DOC Documentation on the RSX20F Dectapes disassembly package:
+
+This has been prepared By Claude Barbe at Etudes et Productions
+Schlumberger, 26 rue de la Cavee, 92142 Clamart (France) at the
+beginning of July 1981 with the 701 front-end dectapes.
+
+What can be done with this package ?
+
+1) Make new copies of the original 2 Dectapes by using the TD10's
+   Dectapes if you have any. A) Read the original Dectapes from DEC
+   by .ASSIGN DTAn DTA2 then .RUN COPD11 then .RENAME ALJNNN.DMP=DTA2.DMP.
+   Put a -10 formatted Dectape on it. COPY DTA2.DMP=ALJNNN.DMP. Then RUN ECRD11.
+   (The ALJnnn.DMP files have not been included since it is more or
+   less the property of DEC).
+
+2) Produce the microcode listing in the format Field Engineers are
+   used to. For that edit the DT1.MIC file if necessary
+   then DO DT1 or COJOB DT1=DT1. The DT1.L00
+   file shows you the result when used with COJOB. Anyway the
+   listings are UA.MCL for 2050's and UB.MCL for 2060's and they
+   are on the tape, so you don't need DT1.MIC.
+   (Note: DT1.MIC will not work if you don't read the first RSX20F Dectape
+   on your TD10 to produce ALJ189.DMP).
+
+3) Produce a listing of RSX20F with all global symbols in place
+   so you can understand the EXEC and all the drivers. DT2.MIC
+   would do that for you. In any case there is the resulting
+   source RSX20F.M11 to be compiled with MACY11 or MACDLX that
+   are available from DECUS and 7.01 official tape respectively.
+   To produce a listing with cross-references use MACDLX
+   and type RSX20F,RSX20F/CR=RSX20F
+   (Note: DT2.MIC will not work if you don't read the two RSX20F Dectapes
+   on your TD10 to produce ALJ189.DMP and ALJ190.DMP).
+
+4) Some additional programs are there to:
+  -Insert a driver inplace of one you don't use within CORIMG.SYS
+   on you [1,4]FE.SYS area in several steps. MIXFE takes [1,4]FE
+   .SYS and places an X16SER.DMP file into it to give you DSK:FE
+   .SYS. NEWFE then uses the SUSET UUO to put DSK:FE.SYS on [1,4]
+   FE.SYS so you can save your original [1,4]FE.SYS and restore it
+   if the new version happens to be wrong. Also you can patch
+   DSK:FE.SYS with Filddt before putting it back into [1,4].
+  -Convert EXE, A10, XPN, SAV files when Filex refuses to do it.
+
+ 5) Sources are included for everything. I am aware that the quality
+    of the comments within the sources may vary from none to some.
+    I believe that announcing what a program will do, each time you
+    start it will help you anyway.
+
+ 6) Indications are given in DT1.MIC and DT2.MIC on how to adapt the
+    figures used by IGNORE.EXE and EXTRACT.EXE so that these MIC files
+    can be edited for future releases of the -11 Dectapes. To do
+    that you will have to a) have a TD10 to mount the -11 tapes as -10
+    tapes. b) run Copd11 to produce DSK:DTA2.DMP. c) run Rddt11 to have
+    a comprehensive (big) listing of the contents of the dectape with
+    the octal words are they are in the DEC-10 half words and as they
+    are in the -11 memory if you look at them with the keys (high,,low)
+    with the Visible Ascii dump for 16 consecutive bytes, with the
+    RADIX50 interpretation of each word for the same 16 consecutive bytes
+    all on the same line, with final zeroes omitted for each block.
+    If you want to disassemble a future version of RSX20F.SYS you will
+    have to produce RSX20F.EPN alone, then run DISA11 and MACDLX to get
+    a first listing. Then by looking at it you will in less than 30
+    minutes find which areas should be interpreted as ASCII and insert
+    the first,last addresses in increasing order in the RSX20F.ALB file.
+    You will do the same in the RSX20F.EXP file for the remaining areas
+    you want to be disassembled as .WORD since they probably contain
+    constants or pointers but no instruction code. With a few passes
+    and only one first listing you should succeed. This procedure, alas
+    will not put you English comments on what RSX20F is supposed to do.
+    You will have to understand the internal logic by yourself. I did
+    it before the RSX20F manual appeared and succeeded in putting a
+    DR11C driver in place of the LP11 driver in 1978, so there is
+    some hope for you too.
+
+ 7) The DISA11+LABGEN+MACDLX can be used for other programs, not only
+    RSX20F.SYS. CORIMG.SYS can be disassembled too or any .TSK file
+    but you will have to ignore some words at the beginning of there
+    .EPN format or to insert some nulls to properly relocate them.
+    Also DISA11 has been used with some success to understand RSX11M
+    or IAS .TSK files brought on the DEC10 with ANSI tapes and just
+    modifying the word format from <8><8><8><8><4 null bits> into
+    <2 null bits><16><2 null bits><16> as they come from the TD10
+    Dectape handler.
+
+Good luck.
+
+Claude Barbe

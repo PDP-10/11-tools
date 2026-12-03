@@ -1,0 +1,135 @@
+.!!path /cr:dskd: !! specific to Schlumberger
+.direct /f/w !! to see what is there before
+.!! DT2.MIC extracts RSX20F.SYS and RSX20F.MAP to produce RSX20F.M11
+.!!  to be compiled without errors by MACDLX or MACY11, with subtitles
+.error
+!!DTA AL190 has 441 in word 2 of block 1. The Index file starts at block
+!! 441 and ends at block 471.
+!!The interesting files are RSX20F.SYS and RSX20F.MAP.
+!!RSX20F.SYS is index file block 462 showing at word 150 that the file
+!! starts at block 275. In fact there is a header of 2 blocks and actual
+!! word 0 of RSX20F is at block 277. 277*200=57600 36bit words.
+!! Its length is indicated at byte 24, it is 72-2=70 blocks, 16000 36bit
+!! words.
+!!RSX20F.MAP is index file block 463 showing at word 150 that the file
+!! starts at block 367 for 51+1 blocks (byte 147) and continuing at block
+!! 472 for 150+1 (byte 151) blocks.
+!! 367*200=75600 36bit words. 52*200=12400 36bit words. 472*200=116400
+!! 36bit words. 151*200=32200 36bit words.
+.ru ignore
+*ALJ190.DMP
+*RSX20F.TSK
+*Not decimal
+*57600
+.ru troncat
+*RSX20F.TSK
+*RSX20F.TSK
+*Not decimal
+*16000
+.!! Change the .TSK format into .EPN
+.ru wrdepn
+*RSX20F
+.!! Now generate the various ASCII files to guide the disassembler
+.!! .ALB is to delimit the ASCII areas
+.!! .EXP is to delimit the Expressions areas (not to be disass'ed)
+.make rsx20f.alb
+*i012140,012153
+013040,013073
+050462,050515
+052440,052455
+057710,057715
+057734,060031
+067270,067613
+ex
+.make rsx20f.exp
+*i000000,011315
+011666,011671
+011674,011677
+012240,012577
+012762,013027
+013254,013355
+013672,013717
+015100,015103
+016070,016363
+020002,020005
+020472,020527
+023444,023456
+025036,025415
+025562,025653
+027556,027561
+030230,030233
+032342,033307
+043232,043271
+050110,050461
+052072,052437
+053330,053635
+055076,055417
+057670,057701
+062014,062325
+063764,064603
+067244,067267
+*ex
+.!! Extract the RSX20F.MAP from the AL190 DTA
+.ru ignore
+*ALJ190.DMP
+*11.DA1
+*Not decimal
+*75600
+.ru troncat
+*11.DA1
+*11.DA1
+*Not decimal
+*12400
+.ru ignore
+*ALJ190.DMP
+*11.DA2
+*Not decimal
+*116400
+.!! The second part has 150+1 words but the last block is not full
+.!!  as indicated by byte 32 of block 463. It has only 542 bytes,
+.!!  that is  131 36bit words. 32200-200+131=32131 36bit words
+.ru troncat
+*11.DA2
+*11.DA2
+*Not decimal
+*32131
+.copy 11.dat/b=11.da1,11.da2
+.dele 11.da1,11.da2
+.!! Convert 11.DAT into 11.MAP (ascii)
+.Run 216ASC
+.delete 11.dat
+.!! map file has a special 2 bytes count at beg of line, prune 11.map
+.Run PRNMAP
+.!! Now produce the rsx20f.olb from the global cross-ref of
+.!!  the map, keeping only Relocatable symbols (-R).
+.r teco
+*er11.mapewrsx20f.tmp_GLOBAL CROSS
+<_-R;-2dki
+-lb,.klb,.p>efhkerrsx20f.tmpewrsx20f.olb<n	;-d0xa0kl-2ci=ga>
+ex
+.!! Now keep only the Map part of the 11.map for INSMAP.EXE
+.r teco
+*er11.mapewrsx20f.mapNGLOBAL CROSS0lb,.pef
+.!! Now that RSX20F.EXP, .ALB, .OLB exist make the first pass
+.!! thru DISA11 to produce the new label file.
+.run disa11
+*rsx20f
+.!! Define the ZZZZZA symbol = 0 instead of 000000=LOWCOD
+.te rsx20f.olb
+*<fn000000=LOWCOD000000=ZZZZZA;>ex
+.!! Now combine .OLB and .NLB to have a new .OLB with all needed
+.!!  labels.
+.Run labgen
+*rsx20f
+.!! Do the second pass thru DISA11 with the richer .OLB file
+.Run disa11
+*rsx20f
+.!! Now insert the RSX20F.MAP file in the RSX20F.M11 to have .SBTTL
+.!! and all the map as comments, spread along the .M11 file
+.Run insmap
+*rsx20f
+.R macdlx ! or Macy11 probably. Use RSX20F,RSX20F/C=RSX20F for cross
+*rsx20f=rsx20f
+.!! make some place
+.del rsx20f.tmp,rsx20f.tsk
+.!! RSX20F is done - DT2.MIC is finished.

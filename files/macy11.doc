@@ -1,0 +1,24 @@
+	CHANGES FROM MACY11 VERSION 624(624) TO VERSION 27(655)
+
+1.	A .REENTER command to the monitor will result in a
+	restarting of MACY11.  Previously a .REENTER would not work at all.
+2.	MACY11 will accept .PSECT pseudo-ops, as in RSX-11D.
+3.	Default global symbols and default register defintions (as in 
+	RSX-11D) are enabled.  For further information consult
+	chapter 5 of the file called SYS:MACY11.HLP.
+4.	Occurrences of .MEXIT pseudo-ops within .IRP, .IRPC and .REPT blocks operate correctly.
+5.	For compatibility with MACX11, MACY11 will accept pseudo-ops of the form
+	.PDP10
+	These pseudo-ops will be treated as no-ops.
+6.	Peculiarities associated with .MCALLs have been remedied.
+7.	.IF IDN , .IF DIF, .ASCII and .ASCIZ pseudo-ops now accept
+	null strings as arguments.
+8.	Symbol table output has been reformatted slightly to prevent
+	a warped-looking table when program section numbers 
+	are listed.
+9.	Defaults for source file extensions have been modified.  See
+	chapter 2 of the file called SYS:MACY11.HLP.
+10.	MACY11 now has a SWITCH.INI capability.
+	Please see chapter 6 of the file called SYS:MACY11.HLP.
+
+								RMcC 4-April-74

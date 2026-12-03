@@ -1,0 +1,200 @@
+
+   Read Density:800  Parity:Odd  9-Track  Write enabled
+  BACKUP start save set: TECO sources and binaries
+      by version 3(413)-4 at 14:33:09 on 23-Sep-81
+      written on MTA772: on S/N 1282 at 1600 9-track
+      under TOPS-10 system 701(22171): Stevens T/S 7.01(16)MDA
+BLDTEC	MIC     1  <***>   30-Jan-81
+DISTR	LET     1  <***>   23-Sep-81
+LLABS	CCL     1  <***>   15-Dec-80
+MAC	MAC   112  <***>    6-Feb-81	2(31)
+MAC	UNV    71  <***>    6-Feb-81
+TECACT	MAC    14  <***>   21-Jul-80	200(1000)
+TECACT	REL     5  <***>   30-Aug-81
+TECADM	MAC    15  <***>   16-Jul-80	200(1000)
+TECADM	REL     6  <***>   30-Aug-81
+TECADS	MAC    10  <***>   16-Jul-80	200(1000)
+TECADS	REL     5  <***>   30-Aug-81
+TECBEE	MAC    14  <***>   21-Jul-80	200(1000)
+TECBEE	REL     5  <***>   30-Aug-81
+TECCDC	MAC     7  <***>   16-Jul-80	200(1000)
+TECCDC	REL     3  <***>   30-Aug-81
+TECCMD	MAC   138  <***>   31-Aug-81
+TECCMD	REL    30  <***>   31-Aug-81
+TECCOM	MAC    24  <***>   12-Aug-81	200(1000)
+TECCOM	REL     5  <***>   30-Aug-81
+TECDEB	MAC     1  <***>   26-Sep-80
+TECDEC	MAC    79  <***>   31-Aug-81
+TECDEC	REL    17  <***>   31-Aug-81
+TECDTM	MAC    12  <***>   16-Jul-80	200(1000)
+TECDTM	REL     5  <***>   30-Aug-81
+TECDTP	MAC     7  <***>   16-Jul-80	200(1000)
+TECDTP	REL     3  <***>   30-Aug-81
+TECDUM	MAC     7  <***>   30-Aug-81
+TECDUM	REL    10  <***>   30-Aug-81
+TECECM	MAC   107  <***>   13-May-81
+TECECM	REL    35  <***>   30-Aug-81
+TECERR	MAC    49  <***>   22-Jan-81
+TECERR	REL   124  <***>   21-Jan-81
+TECFIL	MAC   173  <***>   17-Aug-81
+TECFIL	REL    46  <***>   30-Aug-81
+TECHEA	MAC    58  <***>    6-Jan-81
+TECHEA	REL    11  <***>   30-Aug-81
+TECHP	MAC    31  <***>   30-Aug-81
+TECHP	REL     8  <***>   30-Aug-81
+TECHST	MAC    34  <***>   31-Aug-81
+TECHST	REL     1  <***>   31-Aug-81
+TECHZL	MAC    31  <***>   21-Nov-80
+TECHZL	REL    10  <***>   30-Aug-81
+TECINI	MAC    30  <***>   12-May-81
+TECINI	REL    10  <***>   30-Aug-81
+TECKI	MAC     1  <***>   21-Aug-80
+TECMEM	MAC    67  <***>    9-Jul-81
+TECMEM	REL    12  <***>   30-Aug-81
+TECMSC	MAC     4  <***>   16-Jul-80	200(1000)
+TECMSC	REL     4  <***>   30-Aug-81
+TECMVM	MAC    36  <***>   26-Jul-81
+TECMVM	REL     5  <***>   30-Aug-81
+TECO	CCL     1  <***>   31-Aug-81
+TECO	CMD     1  <***>    1-Oct-80
+TECO	CTL     8  <***>   30-Jul-80
+TECO	ERR    42  <***>   31-Aug-81	200(1124)
+TECO	EXE   148  <***>   31-Aug-81	200(1124)
+TECO	MAC     1  <***>   12-Jul-81
+TECONC	EXE   280  <***>   31-Aug-81	200(1124)
+TECONC	MAC    48  <***>   23-Jan-81
+TECONC	MAP    65  <***>   31-Aug-81	200(1124)
+TECONC	REL    24  <***>   30-Aug-81
+TECPRM	MAC     1  <***>   26-Sep-80
+TECPRS	MAC   116  <***>   31-Aug-81
+TECPRS	REL    28  <***>   31-Aug-81
+TECRAY	MAC    20  <***>   16-Jul-80	200(1000)
+TECRAY	REL     6  <***>   30-Aug-81
+TECSRH	MAC    97  <***>   16-Mar-81
+TECSRH	REL    27  <***>   30-Aug-81
+TECSYM	MAC    27  <***>    6-Feb-81
+TECSYM	REL     7  <***>   30-Aug-81
+TECTBL	MAC    25  <***>   31-Aug-81
+TECTBL	REL    34  <***>   31-Aug-81
+TECTEK	MAC    31  <***>    6-Jan-81
+TECTEK	REL     8  <***>   18-Dec-80
+TECTRM	MAC    71  <***>   11-Aug-81
+TECTRM	REL    21  <***>   30-Aug-81
+TECTVI	MAC    24  <***>   16-Jul-80	200(1000)
+TECTVI	REL     6  <***>   30-Aug-81
+TECUNV	MAC   130  <***>   31-Aug-81
+TECUNV	REL    30  <***>   31-Aug-81
+TECUNV	UNV    85  <***>   31-Aug-81
+TECUUO	MAC    35  <***>   13-May-81
+TECUUO	REL    13  <***>   30-Aug-81
+TECVID	MAC   372  <***>   27-Aug-81
+TECVID	REL    73  <***>   30-Aug-81
+TECXXX	MAC    30  <***>   17-Jul-80
+
+  Total of 3430 blocks in 86 files
+
+  BACKUP  end  save set: TECO sources and binaries
+      by version 3(413)-4 at 14:48:54 on 23-Sep-81
+      written on MTA772: on S/N 1282 at 1600 9-track
+      under TOPS-10 system 701(22171): Stevens T/S 7.01(16)MDA
+
+  BACKUP start save set: Documentation
+      by version 3(413)-4 at 14:49:19 on 23-Sep-81
+      written on MTA772: on S/N 1282 at 1600 9-track
+      under TOPS-10 system 701(22171): Stevens T/S 7.01(16)MDA
+TE124A	RND    14  <***>   23-Mar-79
+TEC124	RND    86  <***>   12-Apr-79
+TEC200	DOC    54  <***>   17-Sep-81
+TEC200	RND    42  <***>   25-Feb-81
+TEC200	RNH     1  <***>   14-Jul-80
+TECEXT	RNO     4  <***>   30-Aug-81
+TECO	BTC     8  <***>   19-Sep-81
+TECO	DOC    97  <***>   19-Sep-81
+TECO	RND    66  <***>   19-Sep-81
+TECO	RNT     4  <***>   19-Sep-81
+TECOHI	NTS    23  <***>   19-Sep-81
+
+  Total of 399 blocks in 11 files
+
+  BACKUP  end  save set: Documentation
+      by version 3(413)-4 at 14:49:54 on 23-Sep-81
+      written on MTA772: on S/N 1282 at 1600 9-track
+      under TOPS-10 system 701(22171): Stevens T/S 7.01(16)MDA
+
+  BACKUP start save set: TECO macros
+      by version 3(413)-4 at 14:50:23 on 23-Sep-81
+      written on MTA772: on S/N 1282 at 1600 9-track
+      under TOPS-10 system 701(22171): Stevens T/S 7.01(16)MDA
+3X60	EXE    12  <***>   23-Mar-79
+3X60	FOR     2  <***>   23-Mar-79
+ACOM	TEC     2  <***>   23-Mar-79
+CLEAR	TEC     1  <***>   14-May-81
+CLERK	TCO     3  <***>   23-Mar-79
+CLERK	TEC     2  <***>   26-Mar-79
+COM	TEC     3  <***>   23-Mar-79
+COMENT	TEC     3  <***>   23-Mar-79
+CON200	TCO     5  <***>   16-Feb-80
+CON200	TEC     4  <***>   16-Feb-80
+CONTEN	TCO     5  <***>   23-Mar-79
+CONTEN	TEC     4  <***>    7-Feb-80
+CT	TEC     1  <***>   23-Mar-79
+DATE	TCO     2  <***>   23-Mar-79
+DATE	TEC     1  <***>   26-Mar-79
+DECIDE	TCO    21  <***>   23-Mar-79
+DECIDE	TEC     8  <***>   26-Mar-79
+DIAG	TEC     1  <***>    1-Jul-80
+DIST	LET     3  <***>   23-Mar-79
+DOW	TEC     1  <***>   23-Mar-79
+EDITOR	TEC     1  <***>   16-Jul-80
+EDT	TCO     1  <***>    5-Jun-80
+EDT	TEC     1  <***>    5-Jun-80
+EMACS	TCO    12  <***>   12-Dec-80
+EMACS	TEC     7  <***>   12-Dec-80
+FORCOM	TEC     2  <***>   23-Mar-79
+GETNAM	TCO     2  <***>   23-Mar-79
+GETNAM	TEC     1  <***>   26-Mar-79
+GIVMFC	TEC     2  <***>   23-Mar-79
+HA	TCO     1  <***>   23-Mar-79
+HA	TEC     1  <***>   26-Mar-79
+HELP	TCO     5  <***>   27-Mar-79
+HELP	TEC     2  <***>   27-Mar-79
+HINTS	TEC    24  <***>   23-Mar-79
+HT	TCO     1  <***>   23-Mar-79
+HT	TEC     1  <***>   26-Mar-79
+LINE	TCO     3  <***>   23-Mar-79
+LINE	TEC     1  <***>   26-Mar-79
+MAKTEC	EXE    28  <***>   14-May-81	200(1106)
+MAKTEC	SAV    19  <***>    1-Sep-81	200(1122)
+MAKTEC	TCO     5  <***>    1-Sep-81
+MAKTEC	TEC     2  <***>    1-Sep-81
+NEWC	TEC     2  <***>   20-Jun-80
+PGMFMT	TEC     3  <***>   23-Mar-79
+PPN	TCO     1  <***>   26-Mar-79
+PPN	TEC     1  <***>   26-Mar-79
+RUNCON	TCO     5  <***>    1-Sep-81
+RUNCON	TEC     3  <***>    1-Sep-81
+RUNFIL	TEC     2  <***>   23-Mar-79
+SIG1	TEC     1  <***>   23-Mar-79
+SIXBIT	TCO     1  <***>   23-Mar-79
+SIXBIT	TEC     1  <***>   26-Mar-79
+SYSTEC	TCO    12  <***>   14-May-81
+SYSTEC	TEC     4  <***>   14-May-81
+TECDOC	TEC     3  <***>   23-Mar-79
+TECHLP	TXT    49  <***>   23-Mar-79
+TECO	CRD    51  <***>   23-Mar-79
+TECO	REF    85  <***>   23-Mar-79
+TIME	TCO     1  <***>   23-Mar-79
+TIME	TEC     1  <***>   26-Mar-79
+TMACS	TCO     4  <***>   30-Oct-80
+TMACS	TEC     3  <***>   30-Oct-80
+UNDER	TCO     2  <***>   23-Mar-79
+UNDER	TEC     1  <***>   26-Mar-79
+
+  Total of 442 blocks in 64 files
+
+  BACKUP  end  save set: TECO macros
+      by version 3(413)-4 at 14:52:49 on 23-Sep-81
+      written on MTA772: on S/N 1282 at 1600 9-track
+      under TOPS-10 system 701(22171): Stevens T/S 7.01(16)MDA
+
+

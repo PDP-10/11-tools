@@ -1,0 +1,109 @@
+	title	ECRD11	- Write (Ecriture in French) DSK:DTA2.DMP onto DTA:
+	subttl	C. Barbe - CITI2 - Paris - April 1977
+SALL
+DEFINE OT<PUSHJ P,OUTC>
+DEFINE MESX(MES),<JRST	[OUTSTR[ASCIZ\?
+? MES\]
+EXIT]>
+DEFINE MESXC(MES,AC),<JRST	[OUTSTR[ASCIZ\?
+? 'MES' - Code = \]
+IFN AC,MOVE	AC
+CALL	TO
+OUTSTR[ASCIZ\(8)\]
+EXIT]>
+DEFINE PMES(MES),<CALL	[SAVE 1
+MOVEI 1,[ASCIZ\MES\]
+CALL PCTXT
+RESTORE 1
+RETURN]>
+DEFINE MES(MES),<OUTSTR[ASCIZ\MES\]>
+DEFINE DIS(MES),<OUTSTR[ASCIZ\MES\]>
+DEFINE MESF(MES),<CALL	[OUTSTR[ASCIZ\?
+? MES\]
+CALL TMESF
+EXIT]>
+DEFINE CRLF<CALL	TCRLF>
+OPDEF GOTO[JRST]
+OPDEF CALL[PUSHJ P,]
+OPDEF RETURN[POPJ P,]
+OPDEF SAVE[PUSH P,]
+OPDEF RESTORE[POP P,]
+BEG:	RESET
+	MOVE	<P==17>,[IOWD ASSEZ,PILE]
+	mes	<[ECRD11 - Reads DSK:DTA2.DMP - Writes DTA: physically 578 blocks (slowly)]
+>
+	call	getfil
+	open	[exp 10,'DSK   ',ib]
+	 mesx	<Can't OPEN DSK:>
+	movei	1b29+1b31+10		; special mode + buffered binary
+	move	1,device
+	movsi	2,ob		; buffer header address
+	open	1,0
+	 mesx	<Can't OPEN the output device>
+	move	['DTA2  ']
+	movsi	1,'DMP'
+	setzb	2,3
+	lookup	0,0
+	 mesx	<Can't LOOKUP DSK:DTA2.DMP>
+	INPUT	BL17
+	OUTPUT	1,	;DUMMY
+	MOVE	OB
+	AOS
+	HRLI	B17
+	MOVEM	1
+	BLT	177(1)
+	MOVEI	200
+	ADDM	OB+1
+	OUTPUT	1,
+	GETSTS	1,1
+	ANDCMI	1,17
+	IORI	1,17
+	SETSTS	1,(1)
+	MOVEI	1,1
+	USETO	1,(1)
+	OUTPUT	1,BL16
+	MOVEI	2,<^D578/^D17>-1
+	MOVEI	1,0
+LP:	IN	BL17
+	 JRST	INOK
+	getsts
+	mesx	<Input status error - See 0 - May be premature EOF>
+INOK:	ADDI	1,^D17
+	USETO	1,(1)
+	OUT	1,BL17
+	 JRST	[SOJG	2,LP
+		 EXIT]
+	getsts	1,0
+	mesx	<Output status error - See status in 0>
+GETFIL:	MES	<DecTape device: >
+	MOVE	1,[POINT 6,2]
+	SETZM	2
+	CALL	GTTY
+	 JRST	DONTTY
+	SUBI	40
+	TLNE	1,(77B5)
+	IDPB	1
+	JRST	.-5
+DONTTY:	MOVEM	2,device
+	CLRBFI
+	RETURN
+
+GTTY:	INCHWL
+	CAIL	140
+	SUBI	40		; UC TO LC
+	CAIG	40
+	RETURN
+	cain	":"		; stop on colon
+	return
+	AOS	(P)
+	RETURN
+device:	block	1
+PILE:	BLOCK	<ASSEZ==^D10>
+IB:	BLOCK	3
+OB:	BLOCK	3
+BL16:	IOWD	200*^D16,B17+200
+	0
+BL17:	IOWD	200*^D17,B17
+	0
+B17:	BLOCK	200*^D17
+	END	BEG

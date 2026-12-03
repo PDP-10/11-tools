@@ -1,0 +1,63 @@
+.!!path /create:dskd  !! This is specific to here
+.!! DT1.MIC extracts the UA and UB microcodes from the first
+.!!  Dectape, transforms them into .MCR format to feed CONVRT.
+.!!  Finally CONVRT produces the microcode listing for printing.
+.error
+!!DTA AL189 has 441 in word 2 of block 1. The Index file starts at block
+!! 441 and ends at block 466.
+!!The interesting files are UA.MCB and UB.MCB.
+!!UA.MCB is index file block 463 showing at word 150 that the file
+!! starts at block 425 for 13+1 blocks (byte 147) and continuing at block
+!! 472 for 24+1 (byte 151) blocks.
+!! 425*200=105200 36bit words. 14*200=3000 36bit words. 472*200=116400
+!! 36bit words. 25*200=5200 36bit words.
+!!UB.MCB is index file block 464 showing at word 150 that the file
+!! starts at block 517. 517*200=123600 36bit words.
+!! Its length is indicated at byte 24, it is 43 blocks, 10600 36bit
+!! words.
+.direct/f/w ! to see what it needs
+.ru ignore
+*ALJ189.DMP
+*11.DA1
+*Not decimal
+*105200
+.ru troncat
+*11.DA1
+*11.DA1
+*Not decimal
+*3000
+.ru ignore
+*ALJ189.DMP
+*11.DA2
+*Not decimal
+*116400
+.ru troncat
+*11.DA2
+*11.DA2
+*Not decimal
+*5200
+.cop ua.dat/b=11.da1,11.da2
+.del 11.da1,11.da2
+.ru ignore
+*ALJ189.DMP
+*UB.DAT
+*Not decimal
+*123600
+.ru troncat
+*UB.DAT
+*UB.DAT
+*Not decimal
+*10600
+.ru datmcb
+*ua
+.ru mcbmcr
+*ua
+.run convrt
+*UA/M
+.ru datmcb
+*ub
+.ru mcbmcr
+*ub
+.run convrt
+*UB/M
+.!! [DT1.MIC completed for the microcode listsings] !

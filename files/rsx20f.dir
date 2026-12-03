@@ -1,0 +1,69 @@
+RSX20F	DIR     0  <047>   000000   1-Dec-81	; This file
+RSX20F	DOC     8  <047>   324432   1-Dec-81	; DOC file on the package
+TECO	INI     1  <047>   124372  10-Jan-80	; to accomodate TECO 124
+IGNORE	EXE     8  <047>   703132   8-Feb-79	; file copier ignoring BOF
+IGNORE	FOR     2  <047>   115727   8-Feb-79
+TRONCA	EXE    12  <047>   021530  14-Feb-79	; file copier ignoring EOF
+TRONCA	FOR     2  <047>   742040  14-Feb-79
+COPD11	EXE     8  <047>   123061   2-Jul-81	; DTA2: to DSK:DTA2.DMP
+COPD11	MAC     5  <047>   362566   2-Jul-81
+RDDT11	MAC     6  <047>   131603   2-Jul-81	; DTA2.DMP to DTA2.LST (Octal,ASCII,RADIX-50)
+RDDT11	EXE    12  <047>   213033   2-Jul-81
+ECRD11	MAC     4  <047>   145250   2-Jul-81	; DSK:DTA2.DMP to DTA2:
+ECRD11	EXE    12  <047>   655140   2-Jul-81
+DATMCB	EXE    12  <047>   645023   2-Jul-81	; file.DAT to file.MCB (microcode)
+DATMCB	MAC    10  <047>   573357   2-Jul-81
+MCBMCR	EXE    12  <047>   204201   2-Jul-81	; file.MCB to file.MCR (microcode)
+MCBMCR	MAC    13  <047>   172263   2-Jul-81
+DT1	MIC     3  <047>   755261   1-Dec-81	; produces microcode listings
+WRDEPN	EXE     8  <047>   676311   2-Jul-81	; file.TSK to file.EPN for DISA11
+WRDEPN	MAC     2  <047>   162126   2-Jul-81
+216ASC	MAC     9  <047>   130424   3-Jul-81	; DTA2.DMP to DTA2.LST
+216ASC	EXE    12  <047>   541037   3-Jul-81
+PRNMAP	EXE    12  <047>   504455   2-Jul-81	; prunes file.MAP
+PRNMAP	MAC    10  <047>   751646   2-Jul-81
+DISA11	EXE    20  <047>   400703   2-Jul-81	; PDP11 disassembly program. file.EPN to file.M11
+DISA11	MAC    30  <047>   116660   2-Jul-81
+LABGEN	EXE    12  <047>   223735   3-Jul-81	; label generator for DISA11. file.NLB to file.OLB
+LABGEN	MAC     8  <047>   613041   3-Jul-81
+INSMAP	EXE    16  <047>   264413   2-Jul-81	; Insert file.MAP into file.M11
+INSMAP	MAC     8  <047>   047317   2-Jul-81
+DT2	MIC     6  <047>   573370   1-Dec-81	; generates RSX20F.M11 from ALJ190.DMP
+CONVRT	EXE    40  <047>   224450  10-May-78	(14); DDQDG from KLAD pack
+DT1	L00    13  <047>   200071   3-Jul-81	; DT1.MIC log file
+UA	DAT    33  <047>   325160   3-Jul-81	; Microcode intermediate file
+UB	DAT    35  <047>   006572   3-Jul-81	; Microcode intermediate file
+UA	MCB    55  <047>   407222   3-Jul-81	; Microcode intermediate file
+UA	MCR   116  <047>   431546   3-Jul-81	; Microcode intermediate file
+UA	MCL   284  <047>   676263   3-Jul-81	; Microcode listing file
+UA	RAM    41  <047>   622220   3-Jul-81	; Microcode intermediate file
+UB	MCB    57  <047>   737314   3-Jul-81	; Microcode intermediate file
+UB	MCR   121  <047>   552544   3-Jul-81	; Microcode intermediate file
+UB	MCL   296  <047>   141147   3-Jul-81	; Microcode listing file
+UB	RAM    42  <047>   161210   3-Jul-81	; Microcode intermediate file
+DT2	L00    21  <047>   164234   3-Jul-81	; DT2.MIC log file
+RSX20F	EPN   112  <047>   231517   3-Jul-81	; Result of WRDEPN for RSX20F
+RSX20F	ALB     1  <047>   356412   3-Jul-81	; Ascii areas for DISA11
+RSX20F	EXP     1  <047>   543012   3-Jul-81	; Word expressions areas for DISA11
+11	MAP   111  <047>   704161   3-Jul-81	; RSX20F Map
+RSX20F	MAP    40  <047>   771470   3-Jul-81	; RSX20F map after pruning
+RSX20F	M11   876  <047>   420130   3-Jul-81	; Final source
+RSX20F	NLB    18  <047>   746350   3-Jul-81	; New labels from DISA11 for LABGEN
+RSX20F	LBK    13  <047>   053120   3-Jul-81	; Previous RSX20F.OLB
+RSX20F	OLB    35  <047>   725511   3-Jul-81	; Last label file for DISA11
+RSX20F	BIN    58  <047>   601406   3-Jul-81	; Produced by MACDLX
+A10XPN	EXE     8  <047>   132532   2-Jul-81	; file.A10 (KLAD) to file.XPN (for FILEX)
+A10XPN	MAC     5  <047>   621467   2-Jul-81
+EXEXPN	MAC     3  <047>   331663   2-Jul-81	; file.EXE to file.XPN (crude FILEX)
+EXEXPN	EXE     8  <047>   633205   2-Jul-81
+EXESAV	MAC     4  <047>   505535   2-Jul-81	; file.EXE to file.SAV (crude FILEX)
+EXESAV	EXE     8  <047>   763311   2-Jul-81
+MIXFE	EXE     8  <047>   634055   3-Jul-81	; Patch a copy of FE.SYS
+MIXFE	MAC     4  <047>   057621   3-Jul-81
+NEWFE	MAC     3  <047>   252175   3-Jul-81	; DSK:FE.SYS to DSK:FE.SYS[1,4]
+NEWFE	EXE    12  <047>   666657   3-Jul-81
+RAMWRD	EXE    12  <047>   700160   2-Jul-81	; file.RAM to file.WRD for FILCOM /W
+  Total of 2777 blocks in 65 files Checksum = 463527 on DSKF: [1,2]
+
+
+
